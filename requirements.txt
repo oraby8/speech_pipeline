@@ -1,0 +1,10 @@
+torch
+torchaudio
+librosa
+soundfile
+pyloudnorm
+deepfilternet
+pyannote.audio
+pyyaml
+tqdm
+pytest
