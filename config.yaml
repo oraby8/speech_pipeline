@@ -1,0 +1,17 @@
+pipeline:
+  input_dir: "/data/raw_audio"
+  output_dir: "/data/processed_audio"
+  num_workers: 4 # typically matches the number of GPUs
+  
+  steps:
+    - name: "load"
+    - name: "denoise"
+    - name: "normalize"
+      lufs: -23
+    - name: "trim_silence"
+      top_db: 30
+    - name: "diarize"
+      hf_token: "YOUR_HF_TOKEN"
+    - name: "resample"
+      target_sr: 22050
+    - name: "save"
